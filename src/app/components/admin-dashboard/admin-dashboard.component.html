@@ -1,0 +1,138 @@
+<div class="admin-wrapper">
+  <header class="admin-header">
+    <h1>👑 Brooke’s Admin Dashboard</h1>
+    <p class="subtitle">Manage clients, update details, and keep everything running smoothly</p>
+  </header>
+
+  <section *ngIf="loading" class="loading">Loading clients...</section>
+
+  <section *ngIf="!loading" class="dashboard-content">
+
+    <!-- ========================= -->
+    <!--     CLIENT LIST TABLE     -->
+    <!-- ========================= -->
+    <table class="client-table" *ngIf="!selectedClientForPackages && !selectedClientForEdit">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Admin</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let c of clients" class="fade-in">
+          <td>{{ c.id }}</td>
+          <td>{{ c.fullName }}</td>
+          <td>{{ c.email }}</td>
+          <td>
+            <span [class.admin-badge]="c.isAdmin">
+              {{ c.isAdmin ? 'Admin' : 'User' }}
+            </span>
+          </td>
+          <td>
+            <div class="actions-group">
+              <button class="mark-btn" (click)="selectClient(c)">📦 View Packages</button>
+              <button class="edit-btn" (click)="editClient(c)">✏️ Edit</button>
+              <button class="delete-btn" (click)="deleteClient(c.id!)">🗑️ Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+
+
+    <!-- ========================= -->
+    <!--        EDIT CLIENT        -->
+    <!-- ========================= -->
+    <div *ngIf="selectedClientForEdit" class="edit-form glass-card fade-in">
+      <h3>Editing Client #{{ selectedClientForEdit.id }}</h3>
+
+      <label>Full Name</label>
+      <input [(ngModel)]="selectedClientForEdit.fullName" />
+
+      <label>Email</label>
+      <input [(ngModel)]="selectedClientForEdit.email" />
+
+      <label>New Password (leave blank to keep current)</label>
+      <input type="password" [(ngModel)]="selectedClientForEdit.password" />
+
+      <div class="actions">
+        <button class="save-btn" (click)="saveClient()">💾 Save</button>
+        <button class="cancel-btn" (click)="selectedClientForEdit = undefined">❌ Cancel</button>
+      </div>
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!--       PACKAGES PANEL      -->
+    <!-- ========================= -->
+    <div *ngIf="selectedClientForPackages" class="glass-card fade-in">
+
+      <h2>📊 Packages for {{ selectedClientForPackages.fullName }}</h2>
+
+      <!-- DESKTOP ONLY -->
+      <table class="balance-table desktop-only" *ngIf="clientPackages.length > 0; else noClientPackages">
+        <thead>
+          <tr>
+            <th>Package</th>
+            <th>Purchased On</th>
+            <th>Total</th>
+            <th>Used</th>
+            <th>Remaining</th>
+            <th>Price/Session</th>
+            <th>Remaining $</th>
+            <th>Expires</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <!-- ONLY ONE TBODY — FIXED -->
+        <tbody>
+          <tr *ngFor="let p of clientPackages">
+            <td>{{ getReadableName(p.packageType) }}</td>
+            <td>{{ p.purchaseDate | date:'MMM d, y' }}</td>
+            <td>{{ p.totalSessions }}</td>
+            <td>{{ p.usedSessions }}</td>
+            <td>{{ p.remainingSessions }}</td>
+            <td>${{ p.pricePerSession }}</td>
+            <td>${{ p.remainingDollarBalance }}</td>
+            <td>{{ p.expiryDate | date:'MMM d, y' }}</td>
+
+            <td>
+              <button class="mark-btn" (click)="markSessionUsed(p.id)">✔ Mark Used</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- MOBILE ONLY -->
+      <div class="package-card mobile-only" *ngFor="let p of clientPackages">
+        <h3>{{ getReadableName(p.packageType) }}</h3>
+
+        <div class="package-row"><strong>Purchased:</strong> <span>{{ p.purchaseDate | date:'MMM d, y' }}</span></div>
+        <div class="package-row"><strong>Total:</strong> <span>{{ p.totalSessions }}</span></div>
+        <div class="package-row"><strong>Used:</strong> <span>{{ p.usedSessions }}</span></div>
+        <div class="package-row"><strong>Remaining:</strong> <span>{{ p.remainingSessions }}</span></div>
+        <div class="package-row"><strong>Price/Session:</strong> <span>${{ p.pricePerSession }}</span></div>
+        <div class="package-row"><strong>Remaining $:</strong> <span>{{ p.remainingDollarBalance }}</span></div>
+        <div class="package-row"><strong>Expires:</strong> <span>{{ p.expiryDate | date:'MMM d, y' }}</span></div>
+
+        <button class="mark-btn" (click)="markSessionUsed(p.id)">✔ Mark Used</button>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <ng-template #noClientPackages>
+        <p>No packages purchased yet.</p>
+      </ng-template>
+
+      <!-- BACK BUTTON -->
+      <button class="mark-btn" style="margin-top:1rem" (click)="selectedClientForPackages = undefined">
+        ← Back to Clients
+      </button>
+
+    </div>

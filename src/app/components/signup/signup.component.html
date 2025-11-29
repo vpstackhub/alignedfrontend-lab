@@ -1,0 +1,54 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>Create Your Account</h2>
+    <p>Join the Aligned With Brooke community</p>
+
+    <form (ngSubmit)="onSignup()">
+      <div class="form-group">
+        <input
+          type="text"
+          [(ngModel)]="fullName"
+          name="fullName"
+          placeholder="Full name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="Email address"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Password"
+          required
+        />
+
+        <!-- NEW: password rules -->
+        <p class="password-hint">
+          Password must contain:<br>
+          • At least 8 characters<br>
+          • One uppercase letter<br>
+          • One lowercase letter<br>
+          • One number
+        </p>
+      </div>
+
+      <button type="submit">Sign Up</button>
+
+      <p class="alt-link">
+        Already have an account?
+        <a routerLink="/login">Log in</a>
+      </p>
+    </form>
+  </div>
+</div>

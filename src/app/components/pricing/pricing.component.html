@@ -1,0 +1,111 @@
+<section class="section" id="pricing">
+  <h2>Classes & Pricing</h2>
+
+  <!-- ========================= -->
+  <!--   WESTLAKE STUDIO         -->
+  <!-- ========================= -->
+
+  <!-- ========================= -->
+    <!--   PRIVATE SESSIONS        -->
+    <!-- ========================= -->
+     
+  <h3 class="studio-title">Westlake Studio</h3>
+
+  <div class="pricing-wrapper">
+
+    <div class="price-card" (click)="selectPackage('ws_private_single')">
+      <h3>Private Session — Single</h3>
+      <p class="price">$140</p>
+      <button class="select-btn">Select</button>
+    </div>
+
+    <div class="price-card" (click)="selectPackage('ws_private_5pack')">
+      <h3>Private Session — 5 Pack</h3>
+      <p class="price">$600</p>
+      <button class="select-btn">Select</button>
+    </div>
+
+    <div class="price-card" (click)="selectPackage('ws_private_10pack')">
+      <h3>Private Session — 10 Pack</h3>
+      <p class="price">$1100</p>
+      <button class="select-btn">Select</button>
+    </div>
+
+    <!-- ========================= -->
+    <!--   GROUP REFORMER          -->
+    <!-- ========================= -->
+
+    <div class="price-card" (click)="selectPackage('ws_group_single')">
+      <h3>Group Reformer (4 people max)</h3>
+      <p class="price">$60 per person</p>
+      <button class="select-btn">Select</button>
+    </div>
+
+    <div class="price-card" (click)="selectPackage('ws_group_5pack')">
+      <h3>Group Reformer — 5 Class Pack (4 people max)</h3>
+      <p class="price">$250</p>
+      <button class="select-btn">Select</button>
+    </div>
+
+    <div class="price-card" (click)="selectPackage('ws_group_10pack')">
+      <h3>Group Reformer — 10 Class Pack (4 people max)</h3>
+      <p class="price">$450</p>
+      <button class="select-btn">Select</button>
+    </div>
+
+    <!-- ========================= -->
+    <!--          DUET             -->
+    <!-- ========================= -->
+
+    <div class="price-card" (click)="selectPackage('ws_duet_single')">
+      <h3>Duet Session — Single</h3>
+      <p class="price">$170</p>
+      <button class="select-btn">Select</button>
+    </div>
+
+    <div class="price-card" (click)="selectPackage('ws_duet_5pack')">
+      <h3>Duet Session — 5 Pack</h3>
+      <p class="price">$750</p>
+      <button class="select-btn">Select</button>
+    </div>
+
+  </div>
+
+
+  <!-- =============================== -->
+  <!--        BRENTWOOD SECTION       -->
+  <!-- =============================== -->
+
+  <h2 class="studio-title brentwood-title">Brentwood Studio</h2>
+
+  <div class="pricing-wrapper">
+
+    <!-- Private Session — Single -->
+    <div class="price-card brentwood-card" (click)="selectPackage('bw_private_single')">
+      <h3>Brentwood Studio</h3>
+      <p class="description">Private Session — Single</p>
+      <p class="price">$165</p>
+      <button class="select-btn brentwood-btn">Select</button>
+    </div>
+
+    <!-- Private Session — 5 Pack -->
+    <div class="price-card brentwood-card" (click)="selectPackage('bw_private_5pack')">
+      <h3>Brentwood Studio</h3>
+      <p class="description">Private Session — 5 Pack</p>
+      <p class="price">$775</p>
+      <button class="select-btn brentwood-btn">Select</button>
+    </div>
+
+    <!-- Duet Session — Single -->
+    <div class="price-card brentwood-card" (click)="selectPackage('bw_duet_single')">
+      <h3>Brentwood Studio</h3>
+      <p class="description">Duet Session — Single</p>
+      <p class="price">$250</p>
+      <button class="select-btn brentwood-btn">Select</button>
+    </div>
+
+  </div>
+
+</section>
+
+<app-back-to-top></app-back-to-top>

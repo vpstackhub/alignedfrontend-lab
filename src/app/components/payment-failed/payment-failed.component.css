@@ -1,0 +1,66 @@
+.fail-container {
+  max-width: 600px;
+  margin: 80px auto;
+  text-align: center;
+  color: #eee;
+  padding: 24px;
+  background: #1e293b;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+h1 {
+  margin-bottom: 16px;
+  font-size: 1.8rem;
+  color: #f87171; /* soft red */
+  font-weight: 600;
+}
+
+.msg {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.reasons {
+  text-align: left;
+  margin: 0 auto 30px;
+  max-width: 420px;
+  padding-left: 20px;
+  opacity: 0.85;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.retry-btn,
+.dashboard-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry-btn {
+  background: #4c8f8a; /* sage-teal */
+  color: white;
+}
+
+.retry-btn:hover {
+  opacity: 0.9;
+}
+
+.dashboard-btn {
+  background: #64748b; /* slate */
+  color: white;
+}
+
+.dashboard-btn:hover {
+  opacity: 0.9;
+}

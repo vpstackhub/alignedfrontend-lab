@@ -1,0 +1,773 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Italiana&display=swap');
+
+
+/* =======================
+   Variables (brand palette)
+   ======================= */
+:root {
+  /* Brand colors */
+  --bg: #0f172a;        /* legacy dark navy (for special sections only) */
+  --soft: #1e293b;
+  --text: #f9fafb;      /* used only where we explicitly want white text */
+  --muted: #9ca3af;     /* gray for meta text */
+  --accent: #4c8f8a;    /* sage-teal accent */
+
+  /* Type scale & spacing */
+  --radius: 12px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+}
+
+/* =======================
+   Reset & base
+   ======================= */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: #111;
+  line-height: 1.6;
+  background: #ffffff;           /* ✅ global white theme */
+  padding-top: 1px;              /* small spacer for fixed nav */
+}
+
+/* Sections & headings */
+.section {
+  padding: var(--space-6) var(--space-3);
+  background: #ffffff;           /* white cards/sections */
+  color: #111;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* =======================
+   Top navigation (pillow buttons)
+   ======================= */
+.topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1rem 2rem;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.9);        /* ✅ light bar */
+  backdrop-filter: blur(10px);
+  z-index: 3000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* If a component uses .auth-status inside nav */
+.auth-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 1rem;
+}
+
+.welcome-text {
+  font-size: 1rem;
+  color: #111;
+  font-weight: 500;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.logout-btn {
+  padding: 0.4rem 0.9rem;
+  min-width: 50px;
+  width: auto;
+  text-align: center;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #d64545, #ff8787);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(214, 69, 69, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(214, 69, 69, 0.45);
+}
+
+/* Pillow style for nav links */
+.topnav a {
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.topnav a:hover {
+  background: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.topnav a.active,
+.topnav a[aria-current="page"] {
+  background: rgba(76, 143, 138, 0.12);
+  box-shadow: 0 0 20px rgba(76, 143, 138, 0.5);
+}
+
+/* =======================
+   Email button (hero fallback)
+   ======================= */
+.email-btn {
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(4px);
+
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.email-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ======================================
+Full-width hero image under animated text
+========================================= */
+.hero-fullwidth-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 2rem;   /* <-- separates image from logo */
+  object-fit: cover;
+}
+
+
+/* Mobile nav tweak (used by some components) */
+@media (max-width: 768px) {
+  .topnav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+
+  .topnav a {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  .auth-status {
+    width: 100%;
+    justify-content: center;
+    margin-top: 6px;
+  }
+
+  .welcome-text {
+    font-size: 0.85rem;
+  }
+
+  .logout-btn {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* =======================
+   Buttons (robust)
+   ======================= */
+.btn {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .85rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    transform .04s ease,
+    box-shadow .2s ease,
+    opacity .2s ease,
+    background-color .2s ease,
+    border-color .2s ease,
+    color .2s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid rgba(0, 0, 0, 0.8);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Primary (solid) */
+.btn--primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn--primary:hover {
+  opacity: .95;
+}
+
+/* Glass style tuned for white theme */
+.btn--glass {
+  color: #111;
+  border-color: rgba(0, 0, 0, 0.25);
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+}
+
+.btn--glass:hover {
+  background: #f3f4f6;
+}
+
+/* Fallback if a mailto link loses its classes */
+.hero-logo > a[href^="mailto"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .85rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+}
+
+/* =======================
+   Pricing & Gallery Cards
+   ======================= */
+.cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  margin-top: 16px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(16, 24, 40, .08);
+  transition: box-shadow .2s ease, transform .06s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 18px rgba(2, 8, 20, .12);
+  transform: translateY(-1px);
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.price {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--accent);
+  margin: 6px 0 10px;
+}
+
+/* Gallery-specific cards (image-first) */
+.cards.cards--gallery .card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.cards.cards--gallery .card img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.cards.cards--gallery .card .card-body {
+  padding: 16px 18px 18px;
+}
+
+.cards.cards--gallery .card .card-meta {
+  font-size: .9rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* =======================
+   Hero section (now on white)
+   ======================= */
+.hero {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding-top: 6rem;   /* <-- new */
+  padding-bottom: 3rem; /* <-- new */
+}
+
+
+/* Video behind everything */
+.hero__video {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center 80%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  filter: brightness(1);
+  pointer-events: none;
+}
+
+/* Overlay content */
+.hero__overlay {
+  position: relative;   /* ⬅️ NO LONGER ABSOLUTE */
+  width: 100%;
+  padding-top: 4rem;    /* move logo down from top */
+  padding-bottom: 2rem; /* spacing before the big image */
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #111;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__video {
+    display: none;
+  }
+}
+
+/* Stack logo image, subtitle, etc. */
+.hero-logo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-logo .btn {
+  margin-top: 0.6rem;
+}
+
+.hero-logo__img {
+  max-width: 320px;
+  width: 320px; /* optional but guarantees the size */
+  height: auto;
+  margin: 0;
+  display: block;
+  filter:
+    drop-shadow(0 0 18px rgba(76, 143, 138, 0.55))
+    drop-shadow(0 0 36px rgba(76, 143, 138, 0.35))
+    drop-shadow(0 0 60px rgba(255, 255, 255, 0.15));
+}
+
+.hero-logo__img:hover {
+  filter:
+    drop-shadow(0 0 22px rgba(76, 143, 138, 0.75))
+    drop-shadow(0 0 48px rgba(76, 143, 138, 0.45))
+    drop-shadow(0 0 70px rgba(255, 255, 255, 0.25));
+}
+
+/* ONE LINE of text under the image (if used) */
+.hero-logo__text {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: #6d7e53;
+  list-style: none;
+}
+
+.hero-logo__text span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 1000ms ease-out forwards;
+  will-change: opacity, transform;
+  font-family: 'Marcellus', serif !important;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 4vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: 1px;
+  text-transform: none;
+}
+
+.hero-logo__text span:nth-child(1) { animation-delay: 0.5s; }
+.hero-logo__text span:nth-child(2) { animation-delay: 1.3s; }
+.hero-logo__text span:nth-child(3) { animation-delay: 2.0s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtitle under main logo line */
+.hero-subtitle {
+  margin: 0.6rem 0 1.5rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 2.8vw, 1.6rem);
+  color: #9faf87; /* sage-teal */
+  text-shadow:
+    0 0 10px rgba(40, 138, 45, 0.15),
+    0 0 18px rgba(56, 161, 79, 0.25);
+}
+
+/* =======================
+   A11y: Skip link
+   ======================= */
+.visually-hidden-focusable {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.visually-hidden-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  margin: 8px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* =======================
+   Small hero for subpages
+   ======================= */
+.small-hero {
+  position: relative;
+  height: 40vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #111 0%, #1f2937 50%, #111 100%);
+  color: #fff;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.small-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 600;
+  color: #fff;
+  text-shadow:
+    0 0 10px rgba(76, 143, 138, 0.55),
+    0 0 22px rgba(76, 143, 138, 0.40),
+    0 0 40px rgba(255, 255, 255, 0.18);
+  letter-spacing: 0.5px;
+  transition: text-shadow 0.6s ease;
+}
+
+.small-hero h1:hover {
+  text-shadow:
+    0 0 14px rgba(76, 143, 138, 0.75),
+    0 0 28px rgba(76, 143, 138, 0.55),
+    0 0 56px rgba(255, 255, 255, 0.25);
+}
+
+.small-hero p {
+  color: #d1d5db;
+  margin-top: .5rem;
+}
+
+/* Email button spacing below hero */
+.hero-btn {
+  display: inline-flex;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* =======================
+   Price capsules (Option A)
+   ======================= */
+.price-line {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  padding: 1rem 2rem;
+  margin: 1rem;
+  color: #111;
+  font-weight: 600;
+  font-size: 1.25rem;
+  box-shadow: 0 0 18px rgba(76, 143, 138, 0.35);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.price-line:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 0 28px rgba(76, 143, 138, 0.6);
+}
+
+.price-line:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 20px rgba(76, 143, 138, 0.45);
+}
+
+.price-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.35), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.price-line:hover::after {
+  opacity: 1;
+}
+
+.optionA {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* =======================
+   Back to Top button
+   ======================= */
+#backToTop {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: linear-gradient(145deg, #4c8f8a, #6ed3c7);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  cursor: pointer;
+  box-shadow: 0 0 28px rgba(76, 143, 138, 0.8), 0 0 10px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  line-height: 1.1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease, transform .3s ease;
+  z-index: 4000;
+}
+
+#backToTop.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#backToTop .arrow {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+
+#backToTop:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 0 36px rgba(76, 143, 138, 1);
+}
+
+/* Ensure content not hidden under fixed nav */
+main, section {
+  margin-top: 60px;
+}
+
+/* Mobile hero spacing tweak */
+@media (max-width: 768px) {
+  header.hero {
+    margin-top: 0.1px !important;
+  }
+}
+
+/* Prevent animated text from wrapping on mobile */
+@media (max-width: 430px) {
+  .hero-logo__text span {
+    font-size: 1.35rem !important;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Logo image under hero */
+.awb-logo {
+  max-width: 500px;
+  width: 100%;
+  height: auto;
+  margin-top: -2rem;
+  filter:
+    drop-shadow(0 0 18px rgba(76, 143, 138, 0.80))
+    drop-shadow(0 0 36px rgba(76, 143, 138, 0.55))
+    drop-shadow(0 0 60px rgba(255, 255, 255, 0.30));
+}
+
+/* =======================
+   Auth page
+   ======================= */
+.auth-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top left, #d1f0e0, #f9fafc);
+  background-size: cover;
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  width: 340px;
+  padding: 2rem;
+  text-align: center;
+  color: #1e293b;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.auth-card h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.auth-card p {
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.8);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #4c8f8a;
+  box-shadow: 0 0 8px rgba(76, 143, 138, 0.3);
+  background: white;
+}
+
+button {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #4c8f8a, #69b7ad);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(76, 143, 138, 0.4);
+}
+
+.alt-link {
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.alt-link a {
+  color: #4c8f8a;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.alt-link a:hover {
+  text-decoration: underline;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,124 @@
+/* ============================
+   Dashboard Container
+   ============================ */
+.dashboard-container {
+  max-width: 900px;
+  margin: 4rem auto;
+  padding: 2rem;
+  color: #111;                 /* dark text for white theme */
+  text-align: center;
+}
+
+/* Dashboard Title */
+.dashboard-container h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #111;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ============================
+   Client Header
+   ============================ */
+.client-header {
+  margin-bottom: 2rem;
+  opacity: 0.95;
+}
+
+.client-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.client-email {
+  font-size: 0.95rem;
+  color: #6b7280; /* soft gray */
+}
+
+/* ============================
+   Loading Text
+   ============================ */
+.loading {
+  margin-top: 2rem;
+  font-size: 1rem;
+  color: #777;
+}
+
+/* ============================
+   Cards Grid
+   ============================ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* ============================
+   Glass Cards (White Theme)
+   ============================ */
+.glass-card {
+  padding: 1.6rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.65); /* white glass */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  color: #111;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+}
+
+.glass-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1.15rem;
+  color: #4c8f8a; /* teal accent */
+  font-weight: 600;
+}
+
+.glass-card p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  color: #111;
+}
+
+/* Empty card message */
+.glass-card.empty {
+  text-align: center;
+  padding: 2rem;
+}
+
+/* ============================
+   Actions (Buttons)
+   ============================ */
+.actions {
+  margin-top: 1rem;
+}
+
+.primary-btn {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4c8f8a, #69b7ad);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(76, 143, 138, 0.4);
+}

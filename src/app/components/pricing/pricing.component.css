@@ -1,0 +1,105 @@
+.pricing-wrapper {
+  max-width: 800px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.price-card {
+  background: rgba(15, 23, 42, 0.65);
+  padding: 1.8rem;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.25s ease;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 15px rgba(76, 143, 138, 0.25);
+}
+
+.price-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 18px rgba(76, 143, 138, 0.4);
+}
+
+.price-card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #9fffe0;
+  margin-bottom: 0.5rem;
+}
+
+.description {
+  font-size: 1rem;
+  color: #e2e8f0;
+  margin-bottom: 0.6rem;
+}
+
+.price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #9fffe0;
+  margin-bottom: 1.2rem;
+}
+
+.select-btn {
+  all: unset;
+  display: block;
+  margin: auto;
+  background: linear-gradient(90deg, #3b8686, #79bd9a);
+  color: white;
+  padding: 0.55rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.select-btn:hover {
+  background: linear-gradient(90deg, #2e6f6f, #68a689);
+  transform: scale(1.05);
+}
+
+/*===========================
+  Brentwood Studio Styles
+  ===========================*/
+  
+/* Section titles */
+.studio-title {
+  font-size: 1.8rem;
+  margin: 3rem 0 1rem;
+  text-align: center;
+  color: #4c8f8a;
+}
+
+.brentwood-title {
+  color: #c27b7f; /* soft organic red header */
+}
+
+/* Brentwood pastel red cards */
+.brentwood-card {
+  background: rgba(255, 215, 215, 0.6); /* pale red */
+  border: 1px solid rgba(200, 120, 120, 0.25);
+  box-shadow: 0 0 15px rgba(255, 140, 140, 0.25);
+}
+
+.brentwood-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 18px rgba(255, 140, 140, 0.45);
+}
+
+/* Brentwood button */
+.brentwood-btn {
+  background: linear-gradient(90deg, #c67373, #e69a9a);
+}
+
+.brentwood-btn:hover {
+  background: linear-gradient(90deg, #b65b5b, #d88888);
+}
+
+/* Brentwood readable text override */
+.brentwood-card h3,
+.brentwood-card p,
+.brentwood-card .price {
+  color: #333 !important; /* charcoal gray */
+}

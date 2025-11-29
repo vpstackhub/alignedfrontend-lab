@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AlignedwithbrookeFrontendAngular</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body class="theme-dark">
+  <app-root></app-root>
+</body>
+
+<script>
+  const body = document.body;
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) body.className = savedTheme;
+
+  function toggleTheme() {
+    const isDark = body.classList.contains('theme-dark');
+    body.classList.toggle('theme-light', isDark);
+    body.classList.toggle('theme-dark', !isDark);
+    localStorage.setItem('theme', isDark ? 'theme-light' : 'theme-dark');
+  }
+</script>
+</html>

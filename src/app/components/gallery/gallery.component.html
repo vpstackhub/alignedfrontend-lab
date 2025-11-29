@@ -1,0 +1,12 @@
+<section class="gallery-section">
+  <h2 class="gallery-title">Gallery</h2>
+
+  <div class="masonry">
+    <div class="masonry-item" *ngFor="let img of images">
+      <img [src]="img" alt="Gallery image" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+
+<app-back-to-top></app-back-to-top>

@@ -1,0 +1,85 @@
+.home-bio-wrapper {
+  margin-top: 0rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* old image banner no longer used, but keep in case */
+.bio-banner {
+  width: 390px;
+  max-width: 95%;
+  border-radius: 12px;
+}
+
+.bio-role {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* explicit dark text for white theme */
+.bio-name {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #222;
+  margin: 0;
+}
+
+.bio-headshot {
+  width: 240px;
+  max-width: 90%;
+  border-radius: 12px;
+  box-shadow:
+    0 0 20px rgba(0, 0, 0, 0.08),
+    0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: box-shadow 0.3s ease;
+}
+
+.bio-headshot:hover {
+  box-shadow:
+    0 0 26px rgba(0, 0, 0, 0.18),
+    0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.bio-headshot-wrapper {
+  padding: 0.5rem;
+  border-radius: 16px;
+  box-shadow:
+    0 0 26px rgba(255, 255, 255, 0.18),
+    0 0 38px rgba(76, 143, 138, 0.25);
+  transition: box-shadow 0.3s ease, transform 0.25s ease;
+}
+
+.bio-headshot-wrapper:hover {
+  box-shadow:
+    0 0 36px rgba(255, 255, 255, 0.25),
+    0 0 58px rgba(76, 143, 138, 0.35);
+  transform: translateY(-4px);
+}
+
+/* Brooke blurb text */
+.bio-text {
+  max-width: 650px;
+  margin: 2rem auto;
+  color: #222;
+  font-size: 1.06rem;
+  line-height: 1.75;
+  padding: 0 1.5rem;
+  text-align: justify;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.bio-text p {
+  margin-bottom: 1.3rem;
+}
+
+/* Email button in the bio area */
+.home-bio-wrapper .hero-btn {
+  margin-top: 0.5rem;
+}
+

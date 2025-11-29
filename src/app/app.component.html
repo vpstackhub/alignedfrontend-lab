@@ -1,0 +1,26 @@
+<nav class="mainnav" aria-label="Primary">
+  <!-- Left side -->
+  <a *ngIf="!isHome" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  <a routerLink="/gallery" routerLinkActive="active">Gallery</a>
+  <a routerLink="/pricing" routerLinkActive="active">Pricing</a>
+
+  <a *ngIf="client?.isAdmin" routerLink="/admin" class="btn btn--glass">
+    🛠 Admin
+  </a>
+
+  <!-- Right side -->
+  <div class="auth-status" *ngIf="client; else showLogin">
+    <span class="welcome-text">Welcome, {{ client.fullName }}</span>
+    <button class="logout-btn" (click)="logout()">Log Out</button>
+  </div>
+
+  <ng-template #showLogin>
+    <a routerLink="/login" class="login-btn">🔐 Login</a>
+  </ng-template>
+</nav>
+
+<div class="page-body">
+  <router-outlet></router-outlet>
+</div>
+<app-back-to-top></app-back-to-top>
+

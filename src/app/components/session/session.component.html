@@ -1,0 +1,29 @@
+<div class="session-container">
+  <h2>🧘 {{ packageInfo?.name }}</h2>
+
+  <div *ngIf="loading">Loading balance...</div>
+
+  <!-- CASE 1: Balance exists → show summary -->
+  <div *ngIf="!loading && balance" class="balance-box">
+      <h3>💳 Your Current Package</h3>
+
+      <p><strong>Total Sessions:</strong> {{ balance.totalSessions }}</p>
+      <p><strong>Used Sessions:</strong> {{ balance.usedSessions }}</p>
+      <p><strong>Remaining Sessions:</strong> {{ balance.remainingSessions }}</p>
+      <p><strong>Expiry:</strong> {{ balance.expiryDate | date:'mediumDate' }}</p>
+      <p><strong>Balance Left:</strong> ${{ balance.balanceLeft }}</p>
+  </div>
+
+  <!-- CASE 2: No active balance -->
+  <div *ngIf="!loading && !balance" class="balance-box">
+      <p>You do not have an active package for this class.</p>
+  </div>
+
+  <!-- ⭐ ALWAYS show the purchase button -->
+  <div class="actions">
+    <button class="proceed-btn" (click)="proceedToPayment()">
+      Purchase {{ packageInfo?.name }}
+    </button>
+  </div>
+
+</div>

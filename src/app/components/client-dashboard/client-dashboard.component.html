@@ -1,0 +1,51 @@
+<div class="dashboard-container">
+  <h2>🧘 Your Client Dashboard</h2>
+
+  <div *ngIf="client" class="client-header">
+    <p class="client-name">{{ client.fullName }}</p>
+    <p class="client-email">{{ client.email }}</p>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Loading your packages...
+  </div>
+
+  <ng-container *ngIf="!loading">
+
+    <!-- No active packages -->
+    <div *ngIf="balances.length === 0" class="glass-card empty">
+      <p>You currently have no active packages.</p>
+    </div>
+
+    <!-- Active packages list -->
+    <div class="cards-grid" *ngIf="balances.length > 0">
+      <div class="glass-card" *ngFor="let b of balances">
+        
+        <!-- 🔹 FRIENDLY NAME -->
+        <h3>{{ getReadableName(b.packageType) }}</h3>
+
+        <p><strong>Total Sessions:</strong> {{ b.totalSessions }}</p>
+        <p><strong>Used Sessions:</strong> {{ b.usedSessions }}</p>
+        <p><strong>Remaining Sessions:</strong> {{ b.remainingSessions }}</p>
+
+        <p *ngIf="b.expiryDate">
+          <strong>Expires:</strong>
+          {{ b.expiryDate | date: 'mediumDate' }}
+        </p>
+
+        <p>
+          <strong>Remaining Balance:</strong>
+          ${{ b.remainingDollarBalance }}
+        </p>
+
+      </div>
+    </div>
+
+    <div class="actions">
+      <a routerLink="/pricing" class="primary-btn">
+        Buy More Packages
+      </a>
+    </div>
+
+  </ng-container>
+</div>

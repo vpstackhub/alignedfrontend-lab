@@ -1,0 +1,160 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 2000;
+}
+
+/* === Top navbar (mainnav) === */
+.mainnav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.9);      /* ✅ white bar */
+  backdrop-filter: blur(12px);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 3000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeSlideIn 0.8s ease forwards;
+
+  flex-wrap: wrap;
+}
+
+/* Fade animation */
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glowing capsule links */
+.mainnav a {
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s ease;
+  backdrop-filter: blur(4px);
+}
+
+.mainnav a:hover {
+  background: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.mainnav a.active {
+  background: rgba(76, 143, 138, 0.12);
+  box-shadow: 0 0 20px rgba(76, 143, 138, 0.5);
+}
+
+/* Client auth status on the right */
+.auth-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.welcome-text {
+  font-size: 0.95rem;
+  color: #111;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* Logout button */
+.logout-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #d64545, #ff8787);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+  box-shadow: 0 6px 16px rgba(214, 69, 69, 0.35);
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(214, 69, 69, 0.5);
+  opacity: 0.95;
+}
+
+/* Mobile nav behaviour (reuses .topnav rules on small screens if any) */
+@media (max-width: 768px) {
+  .topnav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+
+  .topnav a {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  .auth-status {
+    width: 100%;
+    justify-content: center;
+    margin-top: 6px;
+  }
+
+  .welcome-text {
+    font-size: 0.85rem;
+  }
+
+  .logout-btn {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Login button in nav (unauthenticated state) */
+.login-btn {
+  margin-left: auto;
+  padding: 0.45rem 1.2rem;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(90deg, #4c8f8a, #3a6e6a);
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: 0.3s ease;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(76, 143, 138, 0.6);
+}
+
+/* Push page content below nav */
+.page-body {
+  position: relative;
+  z-index: 5000;
+  margin-top: 120px;
+}
+
+/* Keep hero tightly attached to top if needed */
+.hero,
+.hero__overlay,
+.hero-logo {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
